@@ -154,6 +154,11 @@ function answer(q) {
 
   addBubble(a, 'bot');
 }
+let enquiryStep = 0;
+let demoName = '';
+let demoPostcode = '';
+let demoAddress = '';
+let demoPhone = '';
 function send(q){q=q.trim();if(!q)return;addBubble(q,'user');answer(q);input.value=''}
 document.getElementById('sendDemo').addEventListener('click',()=>send(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter')send(input.value)});document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
 </script>
