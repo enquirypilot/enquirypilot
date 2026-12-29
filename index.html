@@ -181,6 +181,23 @@ function answer(q) {
   if (enquiryStep === 4) {
     demoPhone = q;
     enquiryStep = 0;
+
+    const summary = `Thank you! Your example enquiry is complete.
+
+CUSTOMER: ${demoName}
+POSTCODE: ${demoPostcode}
+PROPERTY ADDRESS: ${demoAddress}
+PHONE: ${demoPhone}
+
+STATUS: New enquiry
+
+DEMONSTRATION ONLY — Nothing has been saved or sent. Please don't enter real personal details.`;
+
+    addBubble(summary, 'bot');
+    return;
+  }
+    demoPhone = q;
+    enquiryStep = 0;
     addBubble(
       "Thank you! Your example enquiry is complete.
 
