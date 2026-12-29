@@ -12,8 +12,9 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{heigh
 @media(max-width:760px){.navlinks a:not(.button){display:none}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:35px}.cards,.steps{grid-template-columns:1fr}.section{padding:60px 0}.pricebox{grid-template-columns:1fr}.cta-row{align-items:flex-start;flex-direction:column}.nav{height:68px}}
 #customerEnquiry {
   max-width: 650px;
-  display: grid;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   background: white;
   padding: 25px;
   border: 1px solid var(--line);
@@ -21,12 +22,15 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{heigh
 }
 
 #customerEnquiry label {
+  display: block;
   font-weight: 750;
   color: var(--navy);
+  margin-top: 8px;
 }
 
 #customerEnquiry input,
 #customerEnquiry textarea {
+  display: block;
   width: 100%;
   padding: 13px;
   border: 1px solid var(--line);
@@ -41,7 +45,7 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{heigh
 
 #customerEnquiry button {
   margin-top: 12px;
-  justify-self: start;
+  align-self: flex-start;
 }
 </style>
 </head>
