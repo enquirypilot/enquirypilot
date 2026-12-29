@@ -182,7 +182,16 @@ function answer(q) {
     demoPhone = q;
     enquiryStep = 0;
     addBubble(
-      "Thank you! This example enquiry is complete. Nothing has been saved or sent. Please don't enter real personal details.",
+      "Thank you! Your example enquiry is complete.
+
+CUSTOMER: " + demoName + "
+POSTCODE: " + demoPostcode + "
+PROPERTY ADDRESS: " + demoAddress + "
+PHONE: " + demoPhone + "
+
+STATUS: New enquiry
+
+DEMONSTRATION ONLY — Nothing has been saved or sent. Please don't enter real personal details.",
       'bot'
     );
     return;
