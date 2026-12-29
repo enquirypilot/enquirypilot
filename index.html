@@ -125,7 +125,6 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const body=document.getElementById('chatbody'),input=document.getElementById('demoText');
 function addBubble(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;body.appendChild(d);body.scrollTop=body.scrollHeight}
 function answer(q) {
-function answer(q) {
   const s = q.toLowerCase();
 
   // Handle urgent enquiries first
