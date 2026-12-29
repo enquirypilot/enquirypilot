@@ -48,6 +48,39 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{heigh
 <details><summary>What do I need to get started?</summary><p>Your business details, services, coverage area, opening hours, preferred contact method and approved answers to common customer questions.</p></details>
 </div></div></section>
 <section class="cta" id="contact"><div class="wrap cta-row"><div><h2>Want to see what it could look like for your business?</h2><p>Ask for a short demonstration using your services and service area.</p></div><a class="button dark" href="mailto:hello.enquirypilot@gmail.com?subject=EnquiryPilot%20demo%20request">Request a demo →</a></div></section>
+<section class="section" id="enquiry-form">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">New customer enquiry</div>
+      <h2>Tell us about your job.</h2>
+      <p>Leave your details and the business can follow up.</p>
+    </div>
+
+    <form id="customerEnquiry">
+      <label>Your name</label>
+      <input type="text" name="customerName" required>
+
+      <label>Phone number</label>
+      <input type="tel" name="phone" required>
+
+      <label>Email address</label>
+      <input type="email" name="email" required>
+
+      <label>Postcode</label>
+      <input type="text" name="postcode" required>
+
+      <label>Property address</label>
+      <input type="text" name="address">
+
+      <label>Describe the job</label>
+      <textarea name="jobDescription" required></textarea>
+
+      <button type="submit" class="button dark">
+        Send enquiry
+      </button>
+    </form>
+  </div>
+</section>
 </main>
 <footer class="footer"><div class="wrap footrow"><div><strong style="color:white">EnquiryPilot</strong><br>AI-assisted enquiry management for UK trades.</div><div>© <span id="year"></span> EnquiryPilot. All rights reserved.</div></div></footer>
 <script>
