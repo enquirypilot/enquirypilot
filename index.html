@@ -195,24 +195,6 @@ DEMONSTRATION ONLY — Nothing has been saved or sent. Please don't enter real p
 
     addBubble(summary, 'bot');
     return;
-  }
-    demoPhone = q;
-    enquiryStep = 0;
-    addBubble(
-      "Thank you! Your example enquiry is complete.
-
-CUSTOMER: " + demoName + "
-POSTCODE: " + demoPostcode + "
-PROPERTY ADDRESS: " + demoAddress + "
-PHONE: " + demoPhone + "
-
-STATUS: New enquiry
-
-DEMONSTRATION ONLY — Nothing has been saved or sent. Please don't enter real personal details.",
-      'bot'
-    );
-    return;
-  }
 
   if (s.includes('area') || s.includes('cover')) {
     addBubble("The demo does not represent a real business. A real assistant would use the locations approved by each tradesperson.", 'bot');
