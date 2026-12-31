@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -763,7 +762,7 @@ h1 {
   }
 
   if (!chatBody || !input || !sendButton) {
-    console.error('EnquiryPilot chat could not find one of its required page elements.');
+    console.error('EnquiryPilot: Required chat elements could not be found.');
     return;
   }
 
@@ -784,12 +783,22 @@ h1 {
 
   function startEnquiry() {
     enquiryStep = 1;
+    demoName = '';
+    demoPostcode = '';
+    demoAddress = '';
+    demoPhone = '';
+    demoJobDescription = '';
+
     addBubble("Let's start with your name. What's your name?", 'bot');
   }
 
   function answer(question) {
     const q = question.trim();
     const s = q.toLowerCase();
+
+    if (!q) {
+      return;
+    }
 
     if (
       s.includes('burst pipe') ||
@@ -826,33 +835,24 @@ h1 {
       return;
     }
 
-if (enquiryStep === 4) {
-  demoPhone = q;
-  enquiryStep = 5;
-  addBubble("Finally, please describe the work you need doing.", 'bot');
-  return;
-}
+    if (enquiryStep === 4) {
+      demoPhone = q;
+      enquiryStep = 5;
+      addBubble("Finally, please describe the work you need doing.", 'bot');
+      return;
+    }
 
-if (enquiryStep === 5) {
-  demoJobDescription = q;
-  enquiryStep = 0;
-
-  const summary =
-    "Thank you! Your example enquiry is complete.\n\n" +
-    "CUSTOMER: " + demoName + "\n" +
-    "POSTCODE: " + demoPostcode + "\n" +
-    "PROPERTY ADDRESS: " + demoAddress + "\n" +
-    "PHONE: " + demoPhone + "\n" +
-    "JOB DESCRIPTION: " + demoJobDescription + "\n\n" +
-    "STATUS: New enquiry\n\n" +
-    "DEMONSTRATION ONLY — Nothing has been saved or sent. Please don't enter real personal details.";
+    if (enquiryStep === 5) {
+      demoJobDescription = q;
+      enquiryStep = 0;
 
       const summary =
         "Thank you! Your example enquiry is complete.\n\n" +
         "CUSTOMER: " + demoName + "\n" +
         "POSTCODE: " + demoPostcode + "\n" +
         "PROPERTY ADDRESS: " + demoAddress + "\n" +
-        "PHONE: " + demoPhone + "\n\n" +
+        "PHONE: " + demoPhone + "\n" +
+        "JOB DESCRIPTION: " + demoJobDescription + "\n\n" +
         "STATUS: New enquiry\n\n" +
         "DEMONSTRATION ONLY — Nothing has been saved or sent. Please don't enter real personal details.";
 
@@ -913,13 +913,13 @@ if (enquiryStep === 5) {
   document.querySelectorAll('[data-q]').forEach(function (button) {
     button.addEventListener('click', function () {
       const question = button.getAttribute('data-q');
+
       if (question) {
         addBubble(question, 'user');
         answer(question);
       }
     });
   });
-
 })();
 </script>
 
