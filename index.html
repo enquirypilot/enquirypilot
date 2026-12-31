@@ -1,0 +1,928 @@
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EnquiryPilot helps independent UK trades businesses capture website enquiries and organise follow-up, even outside business hours.">
+<title>EnquiryPilot AI | Keep every enquiry moving</title>
+
+<style>
+:root {
+  --navy: #102b3f;
+  --navy2: #183e54;
+  --mint: #70e2c0;
+  --ink: #172b38;
+  --muted: #627582;
+  --paper: #f5f8f8;
+  --line: #dce6e8;
+  --white: #fff;
+  --gold: #f3c879;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+.wrap {
+  width: min(1120px, calc(100% - 40px));
+  margin: auto;
+}
+
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  font-weight: 850;
+  font-size: 1.25rem;
+  letter-spacing: -.04em;
+  color: var(--navy);
+}
+
+.mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--navy);
+  display: grid;
+  place-items: center;
+  color: var(--mint);
+  font-size: 21px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  font-size: .92rem;
+  color: var(--muted);
+}
+
+.navlinks a { text-decoration: none; }
+.navlinks a:hover { color: var(--navy); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mint);
+  color: var(--navy);
+  padding: 13px 19px;
+  border-radius: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.button.dark {
+  background: var(--navy);
+  color: white;
+}
+
+.button:hover {
+  filter: brightness(.97);
+  transform: translateY(-1px);
+}
+
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 78px 0 86px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border: 1px solid #ffffff18;
+  border-radius: 50%;
+  right: -130px;
+  top: -170px;
+  box-shadow: 0 0 0 55px #ffffff08, 0 0 0 110px #ffffff05;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 55px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: .76rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 850;
+  color: var(--mint);
+}
+
+h1 {
+  font-size: clamp(2.7rem, 5.5vw, 4.7rem);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  margin: 18px 0;
+}
+
+.hero p {
+  font-size: 1.12rem;
+  color: #d4e2e8;
+  max-width: 570px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.ghost {
+  border: 1px solid #ffffff55;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 750;
+}
+
+.trust {
+  margin-top: 22px;
+  color: #b7cbd4;
+  font-size: .85rem;
+}
+
+.panel {
+  background: #fff;
+  color: var(--ink);
+  padding: 23px;
+  border-radius: 18px;
+  box-shadow: 0 22px 65px #06172255;
+  position: relative;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+
+.panel-head strong { color: var(--navy); }
+
+.online {
+  font-size: .75rem;
+  color: #14825f;
+  font-weight: 800;
+}
+
+.chatbody {
+  padding: 18px 0 6px;
+  min-height: 230px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.bubble {
+  padding: 12px 14px;
+  border-radius: 13px;
+  max-width: 90%;
+  font-size: .9rem;
+  margin: 9px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #edf5f3;
+  border-top-left-radius: 4px;
+}
+
+.user {
+  background: var(--navy);
+  color: white;
+  margin-left: auto;
+  border-top-right-radius: 4px;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.quick button {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  border-radius: 20px;
+  padding: 7px 10px;
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+.chat-note {
+  font-size: .72rem;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.demo-input {
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.demo-input input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px;
+  font: inherit;
+}
+
+.demo-input button {
+  border: 0;
+  border-radius: 9px;
+  background: var(--navy);
+  color: white;
+  padding: 0 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.section { padding: 80px 0; }
+.section.soft { background: var(--paper); }
+
+.section-head {
+  max-width: 650px;
+  margin-bottom: 36px;
+}
+
+.kicker {
+  color: #168666;
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-weight: 850;
+}
+
+.section h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  color: var(--navy);
+  margin: 10px 0 14px;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 24px;
+  background: white;
+}
+
+.ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #e8f8f2;
+  color: #087b59;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.card h3 {
+  color: var(--navy);
+  margin: 17px 0 7px;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 0;
+  font-size: .94rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.stepnum {
+  font-weight: 900;
+  color: #168666;
+  font-size: .8rem;
+  letter-spacing: .12em;
+}
+
+.step h3 {
+  color: var(--navy);
+  margin: 8px 0;
+}
+
+.step p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.pricebox {
+  background: var(--navy);
+  color: white;
+  border-radius: 20px;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 25px;
+  align-items: center;
+}
+
+.pricebox h2 {
+  color: white;
+  margin: 0 0 10px;
+}
+
+.pricebox p {
+  color: #d1e0e6;
+  margin: 0;
+}
+
+.price {
+  font-size: 2.7rem;
+  font-weight: 900;
+  letter-spacing: -.05em;
+}
+
+.price small {
+  font-size: .9rem;
+  font-weight: 600;
+  color: #c4d5dc;
+  letter-spacing: 0;
+}
+
+.fine {
+  font-size: .8rem;
+  color: #b9cbd3;
+  margin-top: 12px;
+}
+
+.faq { max-width: 800px; }
+
+.faq details {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  font-weight: 800;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.faq p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.cta {
+  background: #e9f8f2;
+  padding: 55px 0;
+}
+
+.cta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.cta h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 2.1rem;
+  letter-spacing: -.04em;
+}
+
+.cta p {
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+
+.footer {
+  background: #0b2030;
+  color: #b9cbd3;
+  padding: 30px 0;
+  font-size: .84rem;
+}
+
+.footrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer a { color: #d9e7ec; }
+
+.disclaimer {
+  font-size: .76rem;
+  color: var(--muted);
+  margin-top: 25px;
+}
+
+#customerEnquiry {
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: white;
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+#customerEnquiry label {
+  display: block;
+  font-weight: 750;
+  color: var(--navy);
+  margin-top: 8px;
+}
+
+#customerEnquiry input,
+#customerEnquiry textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+}
+
+#customerEnquiry textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+#customerEnquiry button {
+  margin-top: 12px;
+  align-self: flex-start;
+}
+
+#customerEnquiry button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media(max-width:760px) {
+  .navlinks a:not(.button) { display: none; }
+  .hero { padding: 55px 0; }
+  .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+  .cards, .steps { grid-template-columns: 1fr; }
+  .section { padding: 60px 0; }
+  .pricebox { grid-template-columns: 1fr; }
+  .cta-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .nav { height: 68px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="#">
+    <span class="mark">✦</span>EnquiryPilot
+  </a>
+  <nav class="navlinks">
+    <a href="#how">How it works</a>
+    <a href="#features">What it does</a>
+    <a href="#pricing">Pricing</a>
+    <a class="button" href="#contact">Book a demo</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">A calmer way to handle new enquiries</div>
+      <h1>Keep every customer enquiry moving.</h1>
+      <p>EnquiryPilot helps independent trades businesses capture website enquiries, answer common questions and organise the next step — even when you're busy on the tools.</p>
+      <div class="hero-actions">
+        <a class="button" href="#contact">See how it works</a>
+        <a class="ghost" href="#how">Explore the service ↓</a>
+      </div>
+      <div class="trust">Built for independent UK tradespeople — plumbers, electricians, builders, roofers, decorators and more.</div>
+    </div>
+
+    <div class="panel" aria-label="Interactive example enquiry assistant">
+      <div class="panel-head">
+        <strong>Website enquiry assistant</strong>
+        <span class="online">● Example demo</span>
+      </div>
+
+      <div class="chatbody" id="chatbody" aria-live="polite">
+        <div class="bubble bot">Hello! I'm the EnquiryPilot demo assistant. What can I help you with today?</div>
+        <div class="quick">
+          <button type="button" data-q="I need a repair">I need a repair</button>
+          <button type="button" data-q="I want a quote">I need a quote</button>
+          <button type="button" data-q="What areas do you cover?">Areas covered</button>
+        </div>
+      </div>
+
+      <div class="demo-input">
+        <input id="demoText" type="text" aria-label="Type a demo question" placeholder="Try asking a question…">
+        <button id="sendDemo" type="button">Send</button>
+      </div>
+
+      <div class="chat-note">Illustrative demo only. Messages are not sent or stored.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">What it helps with</div>
+      <h2>Answer customer questions and capture every new job enquiry.</h2>
+      <p>A simple enquiry workflow designed around the way small trade businesses actually work.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="ico">✉</div>
+        <h3>Capture enquiries</h3>
+        <p>Capture customer names, contact details, postcodes and job descriptions so tradespeople can follow up on new enquiries.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">◷</div>
+        <h3>Answer common questions</h3>
+        <p>Answer common customer questions using information approved by the tradesperson, including services, locations covered and opening hours.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">↗</div>
+        <h3>Make follow-up easier</h3>
+        <p>Keep enquiry details organised so tradespeople can review new leads, prioritise jobs and contact potential customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it works</div>
+      <h2>Simple for your customers. Straightforward for you.</h2>
+      <p>EnquiryPilot is configured around your business information and the way you want enquiries handled.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="stepnum">STEP 01</div>
+        <h3>We learn your business</h3>
+        <p>We gather your services, service area, opening hours and the questions customers commonly ask.</p>
+      </div>
+
+      <div class="step">
+        <div class="stepnum">STEP 02</div>
+        <h3>We configure your assistant</h3>
+        <p>Your enquiry assistant is set up with approved answers, clear boundaries and a route to a human.</p>
+      </div>
+
+      <div class="step">
+        <div class="stepnum">STEP 03</div>
+        <h3>You review incoming leads</h3>
+        <p>Customers can leave the details you need. You remain in control of quotes, bookings and decisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="pricebox">
+      <div>
+        <div class="eyebrow">Straightforward monthly pricing</div>
+        <h2>One useful assistant. One clear price.</h2>
+        <p>For independent businesses that want a more organised way to handle website enquiries.</p>
+        <div class="fine">Includes initial configuration, subject to agreed scope. Third-party platform charges, if any, are separate and agreed before setup.</div>
+      </div>
+
+      <div>
+        <div class="price">£99<small> / month</small></div>
+        <div style="font-weight:750;color:#70e2c0">£99 one-off setup</div>
+        <a class="button" style="margin-top:17px" href="#contact">Discuss a setup</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">No guaranteed lead volume, sales, response time or business outcome. Features and integrations are confirmed during setup and depend on the selected third-party platform.</p>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Common questions</div>
+      <h2>Good to know.</h2>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>Does EnquiryPilot replace my phone or email?</summary>
+        <p>No. It is intended to help with website enquiries and common questions. You remain in control of calls, quotes, appointments and customer decisions.</p>
+      </details>
+
+      <details>
+        <summary>Will it give customers prices or confirm appointments?</summary>
+        <p>Only if you explicitly approve the relevant information and the chosen system supports that function. By default, it collects the details needed for you to follow up.</p>
+      </details>
+
+      <details>
+        <summary>Does it work outside business hours?</summary>
+        <p>A configured website assistant can be available outside your working hours, subject to the third-party platform's availability and plan limits. It does not mean your business is open or offers emergency call-outs.</p>
+      </details>
+
+      <details>
+        <summary>What do I need to get started?</summary>
+        <p>Your business details, services, coverage area, opening hours, preferred contact method and approved answers to common customer questions.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap cta-row">
+    <div>
+      <h2>Want to see what it could look like for your business?</h2>
+      <p>Ask for a short demonstration using your services and service area.</p>
+    </div>
+    <a class="button dark" href="mailto:hello.enquirypilot@gmail.com?subject=EnquiryPilot%20demo%20request">Request a demo →</a>
+  </div>
+</section>
+
+<section class="section" id="enquiry-form">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Example customer enquiry form</div>
+      <h2>See how your customers could contact you.</h2>
+      <p>This is an example of the enquiry form EnquiryPilot can provide for trades businesses. The fields below demonstrate how your customers could submit a job enquiry. This demonstration is not connected to a live business and does not store submissions. Please do not enter real personal details.</p>
+    </div>
+
+    <form id="customerEnquiry">
+      <label for="customerName">Your name</label>
+      <input id="customerName" type="text" name="customerName" autocomplete="off" disabled>
+
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" name="phone" autocomplete="off" disabled>
+
+      <label for="email">Email address</label>
+      <input id="email" type="email" name="email" autocomplete="off" disabled>
+
+      <label for="postcode">Postcode</label>
+      <input id="postcode" type="text" name="postcode" autocomplete="off" disabled>
+
+      <label for="address">Property address</label>
+      <input id="address" type="text" name="address" autocomplete="off" disabled>
+
+      <label for="jobDescription">Describe the job</label>
+      <textarea id="jobDescription" name="jobDescription" disabled></textarea>
+
+      <button type="button" class="button dark" disabled>Example form – not connected</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footrow">
+    <div>
+      <strong style="color:white">EnquiryPilot</strong><br>
+      AI-assisted enquiry management for UK trades.
+    </div>
+    <div>© <span id="year"></span> EnquiryPilot. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const year = document.getElementById('year');
+  const chatBody = document.getElementById('chatbody');
+  const input = document.getElementById('demoText');
+  const sendButton = document.getElementById('sendDemo');
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  if (!chatBody || !input || !sendButton) {
+    console.error('EnquiryPilot: Required chat elements could not be found.');
+    return;
+  }
+
+  let enquiryStep = 0;
+  let demoName = '';
+  let demoPostcode = '';
+  let demoAddress = '';
+  let demoPhone = '';
+  let demoJobDescription = '';
+
+  function addBubble(message, who) {
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble ' + who;
+    bubble.textContent = message;
+    chatBody.appendChild(bubble);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function startEnquiry() {
+    enquiryStep = 1;
+    demoName = '';
+    demoPostcode = '';
+    demoAddress = '';
+    demoPhone = '';
+    demoJobDescription = '';
+
+    addBubble("Let's start with your name. What's your name?", 'bot');
+  }
+
+  function answer(question) {
+    const q = question.trim();
+    const s = q.toLowerCase();
+
+    if (!q) {
+      return;
+    }
+
+    if (
+      s.includes('burst pipe') ||
+      s.includes('flood') ||
+      s.includes('gas leak') ||
+      s.includes('emergency') ||
+      s.includes('urgent')
+    ) {
+      addBubble(
+        "That sounds urgent. If there is immediate danger, move to safety and contact the appropriate emergency service. This demonstration cannot dispatch a tradesperson.",
+        'bot'
+      );
+      return;
+    }
+
+    if (enquiryStep === 1) {
+      demoName = q;
+      enquiryStep = 2;
+      addBubble("Thanks, " + demoName + ". What's the property's postcode?", 'bot');
+      return;
+    }
+
+    if (enquiryStep === 2) {
+      demoPostcode = q;
+      enquiryStep = 3;
+      addBubble("What's the house number and street address?", 'bot');
+      return;
+    }
+
+    if (enquiryStep === 3) {
+      demoAddress = q;
+      enquiryStep = 4;
+      addBubble("What's the best phone number to contact you on?", 'bot');
+      return;
+    }
+
+    if (enquiryStep === 4) {
+      demoPhone = q;
+      enquiryStep = 5;
+      addBubble("Finally, please describe the work you need doing.", 'bot');
+      return;
+    }
+
+    if (enquiryStep === 5) {
+      demoJobDescription = q;
+      enquiryStep = 0;
+
+      const summary =
+        "Thank you! Your example enquiry is complete.\n\n" +
+        "CUSTOMER: " + demoName + "\n" +
+        "POSTCODE: " + demoPostcode + "\n" +
+        "PROPERTY ADDRESS: " + demoAddress + "\n" +
+        "PHONE: " + demoPhone + "\n" +
+        "JOB DESCRIPTION: " + demoJobDescription + "\n\n" +
+        "STATUS: New enquiry\n\n" +
+        "DEMONSTRATION ONLY — Nothing has been saved or sent. Please don't enter real personal details.";
+
+      addBubble(summary, 'bot');
+      return;
+    }
+
+    if (s.includes('area') || s.includes('cover')) {
+      addBubble(
+        "The demo does not represent a real business. A real assistant would use the locations approved by each tradesperson.",
+        'bot'
+      );
+      return;
+    }
+
+    if (s.includes('price') || s.includes('cost')) {
+      addBubble(
+        "Prices depend on the job and the business's assessment. The demo cannot provide a live quote. I can take you through an example enquiry instead.",
+        'bot'
+      );
+      return;
+    }
+
+    if (s.includes('hour') || s.includes('open')) {
+      addBubble(
+        "The demo does not have real business opening hours.",
+        'bot'
+      );
+      return;
+    }
+
+    startEnquiry();
+  }
+
+  function sendMessage() {
+    const message = input.value.trim();
+
+    if (!message) {
+      input.focus();
+      return;
+    }
+
+    addBubble(message, 'user');
+    input.value = '';
+    answer(message);
+    input.focus();
+  }
+
+  sendButton.addEventListener('click', sendMessage);
+
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+
+  document.querySelectorAll('[data-q]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const question = button.getAttribute('data-q');
+
+      if (question) {
+        addBubble(question, 'user');
+        answer(question);
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
