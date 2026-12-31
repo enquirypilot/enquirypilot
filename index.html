@@ -826,9 +826,26 @@ h1 {
       return;
     }
 
-    if (enquiryStep === 4) {
-      demoPhone = q;
-      enquiryStep = 0;
+if (enquiryStep === 4) {
+  demoPhone = q;
+  enquiryStep = 5;
+  addBubble("Finally, please describe the work you need doing.", 'bot');
+  return;
+}
+
+if (enquiryStep === 5) {
+  demoJobDescription = q;
+  enquiryStep = 0;
+
+  const summary =
+    "Thank you! Your example enquiry is complete.\n\n" +
+    "CUSTOMER: " + demoName + "\n" +
+    "POSTCODE: " + demoPostcode + "\n" +
+    "PROPERTY ADDRESS: " + demoAddress + "\n" +
+    "PHONE: " + demoPhone + "\n" +
+    "JOB DESCRIPTION: " + demoJobDescription + "\n\n" +
+    "STATUS: New enquiry\n\n" +
+    "DEMONSTRATION ONLY — Nothing has been saved or sent. Please don't enter real personal details.";
 
       const summary =
         "Thank you! Your example enquiry is complete.\n\n" +
